@@ -1,4 +1,4 @@
-name: Deploy Next.js site to Pages
+name: Deploy Vite Portfolio to GitHub Pages
 
 on:
   push:
@@ -26,15 +26,15 @@ jobs:
           node-version: "20"
           cache: "npm"
       - name: Install dependencies
-        run: npm install
-      - name: Build with Next.js
+        run: npm ci
+      - name: Build with Vite
         run: npm run build
       - name: Add .nojekyll
-        run: touch ./out/.nojekyll
+        run: touch ./dist/.nojekyll
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./out
+          path: ./dist
 
   deploy:
     environment:

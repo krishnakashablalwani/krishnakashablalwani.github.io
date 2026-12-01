@@ -1,0 +1,536 @@
+:root {
+  --sky-bg: #000000;
+  --sky-surface: rgba(12, 18, 30, 0.56);
+  --sky-accent: #0ea5e9;
+  --sky-bright: #38bdf8;
+  --sky-light: #7dd3fc;
+  --sky-deep: #0369a1;
+  --sky-white: #f8fafc;
+  --sky-muted: #94a3b8;
+  --sky-border: rgba(56, 189, 248, 0.26);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #000000;
+  color: var(--sky-white);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: 'Anton', Impact, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Fixed Fullscreen Centered 3D Canvas */
+.sky-fixed-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  cursor: grab;
+  user-select: none;
+}
+
+.sky-fixed-canvas:active {
+  cursor: grabbing;
+}
+
+/* Top Glassmorphic Navigation (hides when scrolling) */
+.sky-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  background: rgba(0, 0, 0, 0.65);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.sky-nav-hidden {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sky-nav-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0.8rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sky-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--sky-white);
+}
+
+.sky-emblem {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(2, 132, 199, 0.14));
+  border: 1px solid rgba(125, 211, 252, 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 0 16px rgba(56, 189, 248, 0.35);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #bae6fd;
+  letter-spacing: 0.02em;
+}
+
+.sky-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.sky-nav-links a {
+  color: var(--sky-muted);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.sky-nav-links a:hover {
+  color: var(--sky-bright);
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+}
+
+/* Scroll Overlay Container (lets center drags pass to 3D canvas) */
+.sky-overlay {
+  position: relative;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Hero Section: Name on Top + Open Center for 3D Model */
+.sky-hero {
+  min-height: 100vh;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 4.75rem 1.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sky-hero-header {
+  text-align: center;
+  max-width: 1120px;
+}
+
+.sky-hero-name {
+  margin: 0;
+  font-size: clamp(2.15rem, 5.2vw, 4.35rem);
+  line-height: 0.96;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow:
+    0 4px 0 #0369a1,
+    0 14px 36px rgba(56, 189, 248, 0.35);
+}
+
+.sky-hero-name span {
+  color: var(--sky-bright);
+}
+
+/* Glassmorphic Quip Bubble */
+.sky-quip-floating {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 35;
+  max-width: 420px;
+  width: calc(100% - 2rem);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  background: linear-gradient(145deg, rgba(14, 24, 42, 0.8), rgba(4, 7, 14, 0.88));
+  color: #f0f9ff;
+  padding: 0.72rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 16px 38px rgba(0, 0, 0, 0.6),
+    0 0 24px rgba(56, 189, 248, 0.18);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  pointer-events: auto;
+  animation: skyPop 0.25s ease-out;
+}
+
+@media (min-width: 1024px) {
+  .sky-quip-floating {
+    bottom: 1.5rem;
+    left: auto;
+    right: 1.5rem;
+    transform: none;
+    max-width: 320px;
+  }
+}
+
+@keyframes skyPop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Orbit-Around-Center Chapter Layout */
+.sky-chapters {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1.5rem 8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 15vh;
+}
+
+.sky-chapter {
+  min-height: 88vh;
+  scroll-margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+/* On desktop, Left Wing | Open 3D Center Stage | Right Wing */
+@media (min-width: 1024px) {
+  .sky-chapter {
+    grid-template-columns: minmax(290px, 1fr) minmax(300px, 380px) minmax(290px, 1fr);
+    gap: 1.75rem;
+  }
+}
+
+.sky-wing {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sky-center-spacer {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .sky-center-spacer {
+    display: block;
+    min-height: 360px;
+    pointer-events: none;
+  }
+}
+
+/* Section Label Headers */
+.sky-chapter-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--sky-bright);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sky-chapter-title {
+  margin: 0.15rem 0 0;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  color: #ffffff;
+  text-transform: uppercase;
+  line-height: 1;
+  text-shadow: 0 4px 24px rgba(56, 189, 248, 0.2);
+}
+
+/* Frosted Glassmorphism Card */
+.sky-card {
+  pointer-events: auto;
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  background: linear-gradient(
+    145deg,
+    rgba(16, 26, 46, 0.52),
+    rgba(6, 10, 18, 0.7)
+  );
+  border: 1px solid rgba(125, 211, 252, 0.18);
+  border-left: 3px solid var(--sky-bright);
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 20px 44px rgba(0, 0, 0, 0.55);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+
+.sky-card:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(
+    145deg,
+    rgba(20, 34, 60, 0.62),
+    rgba(8, 13, 24, 0.78)
+  );
+  border-color: rgba(56, 189, 248, 0.48);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 22px 48px rgba(14, 165, 233, 0.16);
+}
+
+.sky-card-right {
+  border-left: 1px solid rgba(125, 211, 252, 0.18);
+  border-right: 3px solid var(--sky-bright);
+}
+
+/* Buttons */
+.sky-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.18s ease;
+  text-decoration: none;
+}
+
+.sky-btn-primary {
+  background: linear-gradient(135deg, #0ea5e9, #0284c7);
+  color: #ffffff;
+  border-color: rgba(125, 211, 252, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 0 24px rgba(14, 165, 233, 0.36);
+}
+
+.sky-btn-primary:hover {
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 0 28px rgba(56, 189, 248, 0.5);
+}
+
+.sky-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  color: #bae6fd;
+}
+
+.sky-loader-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--sky-bright);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+  animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+  from { opacity: 0.4; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1.15); }
+}
+
+.sky-footer {
+  pointer-events: auto;
+  position: relative;
+  z-index: 20;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  background: rgba(0, 0, 0, 0.75);
+  border-top: 1px solid rgba(56, 189, 248, 0.22);
+  padding: 1.6rem 1.5rem 5.4rem;
+  text-align: center;
+  color: var(--sky-muted);
+  font-size: 0.8rem;
+}
+
+/* Custom Bottom Glassmorphic Scrollbar */
+.sky-scrollbar-dock {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 45;
+  width: min(640px, calc(100% - 2rem));
+  padding: 0.55rem 0.9rem 0.5rem;
+  border-radius: 12px;
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  background: linear-gradient(145deg, rgba(12, 20, 36, 0.7), rgba(4, 7, 14, 0.82));
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 14px 36px rgba(0, 0, 0, 0.65);
+  pointer-events: auto;
+  user-select: none;
+}
+
+.sky-scrollbar-labels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sky-scrollbar-sections {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  overflow: hidden;
+}
+
+.sky-scrollbar-link {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #64748b;
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+  transition: color 0.18s ease, text-shadow 0.18s ease;
+  white-space: nowrap;
+}
+
+.sky-scrollbar-link:hover {
+  color: #bae6fd;
+}
+
+.sky-scrollbar-link-active {
+  color: #38bdf8;
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
+}
+
+.sky-scrollbar-pct {
+  color: #7dd3fc;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.sky-scrollbar-hit {
+  padding: 0.35rem 0;
+  cursor: pointer;
+  touch-action: none;
+  outline: none;
+}
+
+.sky-scrollbar-track {
+  position: relative;
+  width: 100%;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(148, 163, 184, 0.18);
+  overflow: visible;
+}
+
+.sky-scrollbar-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(14, 165, 233, 0.45), #38bdf8);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+}
+
+.sky-scrollbar-thumb {
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 9px;
+  border-radius: 3px;
+  background: #bae6fd;
+  border: 1px solid #38bdf8;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.85);
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease, width 0.15s ease;
+}
+
+.sky-scrollbar-hit:hover .sky-scrollbar-thumb,
+.sky-scrollbar-dragging .sky-scrollbar-thumb {
+  width: 22px;
+  transform: translate(-50%, -50%) scaleY(1.2);
+}
+
+@media (max-width: 767px) {
+  .sky-scrollbar-sections {
+    gap: 0.45rem;
+    font-size: 0.58rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .sky-nav-links {
+    display: none;
+  }
+  .sky-chapter {
+    min-height: auto;
+    padding-top: 2.5rem;
+  }
+  .sky-chapters {
+    gap: 3rem;
+  }
+}
