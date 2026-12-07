@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type DragEvent } from 'react';
 import {
   Award,
+  Briefcase,
   Calendar,
   Code2,
   Github,
@@ -14,7 +15,6 @@ import {
   Phone,
   Sparkles,
   Trophy,
-  Users,
 } from 'lucide-react';
 import { BottomScrollbar } from './components/BottomScrollbar';
 import { CharacterScene } from './components/CharacterScene';
@@ -133,20 +133,22 @@ function ProjectCard({ proj, alignRight = false }: { proj: ProjectItem; alignRig
           {proj.subtitle}
         </div>
       )}
-      <p style={{ margin: '0 0 0.6rem', fontSize: '0.83rem', color: '#cbd5e1', lineHeight: 1.55 }}>
-        {proj.summary}
-      </p>
+      {proj.summary && (
+        <p style={{ margin: '0 0 0.6rem', fontSize: '0.83rem', color: '#cbd5e1', lineHeight: 1.55 }}>
+          {proj.summary}
+        </p>
+      )}
       {proj.highlights && proj.highlights.length > 0 && (
         <ul
           style={{
-            margin: '0 0 0.7rem',
+            margin: '0 0 0.55rem',
             paddingLeft: '1.1rem',
-            fontSize: '0.77rem',
-            color: '#94a3b8',
-            lineHeight: 1.48,
+            fontSize: '0.8rem',
+            color: '#cbd5e1',
+            lineHeight: 1.52,
             display: 'flex',
             flexDirection: 'column',
-            gap: '0.28rem',
+            gap: '0.38rem',
           }}
         >
           {proj.highlights.map((item) => (
@@ -388,15 +390,12 @@ export default function App() {
                 >
                   <Sparkles size={20} />
                   <h3 style={{ margin: 0, fontSize: '1.02rem', textTransform: 'uppercase' }}>
-                    Profile & Interests
+                    Profile
                   </h3>
                 </div>
-                <p style={{ margin: '0 0 0.85rem', color: '#cbd5e1', fontSize: '0.84rem', lineHeight: 1.55 }}>
+                <p style={{ margin: 0, color: '#cbd5e1', fontSize: '0.84rem', lineHeight: 1.58 }}>
                   {PORTFOLIO_DATA.bio}
                 </p>
-                <div className="font-mono-tech" style={{ fontSize: '0.73rem', color: '#7dd3fc', lineHeight: 1.6 }}>
-                  Hobbies: {PORTFOLIO_DATA.hobbies.join(' · ')}
-                </div>
               </article>
 
               <article className="sky-card sky-card-right">
@@ -406,12 +405,12 @@ export default function App() {
                     alignItems: 'center',
                     gap: '0.55rem',
                     color: '#7dd3fc',
-                    marginBottom: '0.65rem',
+                    marginBottom: '0.7rem',
                   }}
                 >
-                  <Users size={19} />
+                  <Briefcase size={19} />
                   <h3 style={{ margin: 0, fontSize: '0.98rem', textTransform: 'uppercase' }}>
-                    Extra-Curricular Activities
+                    Professional Experience
                   </h3>
                 </div>
                 <ul
@@ -421,28 +420,35 @@ export default function App() {
                     margin: 0,
                     display: 'flex',
                     flexDirection: 'column',
-                    gap: '0.45rem',
+                    gap: '0.65rem',
                   }}
                 >
-                  {PORTFOLIO_DATA.activities.map((act) => (
+                  {PORTFOLIO_DATA.experiences.map((exp) => (
                     <li
-                      key={act.id}
+                      key={exp.id}
                       style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                        gap: '0.5rem',
-                        fontSize: '0.82rem',
-                        paddingBottom: '0.35rem',
+                        paddingBottom: '0.55rem',
                         borderBottom: '1px solid rgba(186, 230, 253, 0.08)',
                       }}
                     >
-                      <span>
-                        <strong>{act.org}</strong> — {act.role}
-                      </span>
-                      <span className="font-mono-tech" style={{ fontSize: '0.7rem', color: '#7dd3fc' }}>
-                        {act.period}
-                      </span>
+                      <div
+                        style={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'baseline',
+                          gap: '0.5rem',
+                          fontSize: '0.84rem',
+                        }}
+                      >
+                        <strong>{exp.org}</strong>
+                        <span className="font-mono-tech" style={{ fontSize: '0.69rem', color: '#7dd3fc', flexShrink: 0 }}>
+                          {exp.period}
+                        </span>
+                      </div>
+                      <div style={{ fontSize: '0.78rem', color: '#cbd5e1', marginTop: '0.18rem' }}>
+                        {exp.role}
+                        {exp.location ? ` · ${exp.location}` : ''}
+                      </div>
                     </li>
                   ))}
                 </ul>

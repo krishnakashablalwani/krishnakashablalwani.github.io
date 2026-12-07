@@ -15,6 +15,14 @@ export interface EducationItem {
   trackLabel: string;
 }
 
+export interface ExperienceItem {
+  id: string;
+  period: string;
+  org: string;
+  role: string;
+  location?: string;
+}
+
 export interface ProjectItem {
   id: string;
   code: string;
@@ -23,7 +31,7 @@ export interface ProjectItem {
   category: string;
   status: string;
   date?: string;
-  summary: string;
+  summary?: string;
   highlights?: string[];
   tags?: string[];
 }
@@ -54,13 +62,6 @@ export interface CourseItem {
   credentialId?: string;
 }
 
-export interface ActivityItem {
-  id: string;
-  period: string;
-  org: string;
-  role: string;
-}
-
 export const PORTFOLIO_DATA = {
   name: 'KRISHNA KASHAB LALWANI',
   firstName: 'KRISHNA',
@@ -70,13 +71,11 @@ export const PORTFOLIO_DATA = {
   dateOfBirth: '20 Jul 2007',
   location: 'Hyderabad, India',
   bio: 'I am a tech student focusing on Computer Science, Data Science, and Artificial Intelligence. I love diving into complex problems, exploring cutting-edge tech, and participating in fast-paced hackathons. Always eager to learn, build, and connect with fellow developers and tech enthusiasts who are shaping the future of technology.',
-  heroSubline:
-    'Dual-track CS & Data Science student building AI systems, 3D web platforms, and full-stack products.',
   education: [
     {
       id: 'mvsr',
       institution: 'MVSR Engineering College',
-      degree: "Bachelor's of Engineering in Computer Science and Engineering",
+      degree: 'Bachelor of Engineering in Computer Science and Engineering',
       duration: '2025 – Present',
       location: 'Hyderabad, India',
       trackLabel: 'TRACK 01 // ON-CAMPUS',
@@ -84,19 +83,34 @@ export const PORTFOLIO_DATA = {
     {
       id: 'bits',
       institution: 'BITS Pilani Digital',
-      degree: "Bachelor's of Science in Data Science & AI",
+      degree: 'Bachelor of Sciences in Data Science & Artificial Intelligence',
       duration: '2025 – Present',
       location: 'Remote',
       trackLabel: 'TRACK 02 // DATA & AI',
     },
   ] as EducationItem[],
-  hobbies: [
-    'Music',
-    'Literature',
-    'E-sports Gaming',
-    'Travelling',
-    "Solving Rubik's Cube",
-  ],
+  experiences: [
+    {
+      id: 'm-martic',
+      period: '11/2026 – Present',
+      org: 'M-MARTIC - R&D CENTER MVSREC',
+      role: 'Technical Head',
+      location: 'Hyderabad, India',
+    },
+    {
+      id: 'nova-mvsr',
+      period: '09/2026 – Present',
+      org: 'Nova Mvsr',
+      role: 'Technical Team Member',
+      location: 'Hyderabad, India',
+    },
+    {
+      id: 'studlyf',
+      period: '03/2026',
+      org: 'Studlyf',
+      role: 'Organizing Team',
+    },
+  ] as ExperienceItem[],
   socials: [
     {
       id: 'github',
@@ -137,15 +151,12 @@ export const PORTFOLIO_DATA = {
   skillGroups: [
     {
       id: 'engineering',
-      title: 'FULL-STACK & DATA STACK',
-      subtitle: 'Web Engineering, Databases & AI Systems',
+      title: 'FULL-STACK & DATABASES',
+      subtitle: 'Web Engineering & Relational Systems',
       items: [
-        { name: 'Next.js & TypeScript', level: 'Full-Stack Web' },
+        { name: 'Next.js', level: 'Full-Stack Web' },
         { name: 'PostgreSQL', level: 'Relational DB' },
         { name: 'MySQL', level: 'Database Design' },
-        { name: 'Python & AI Modeling', level: 'Data & AI' },
-        { name: 'JavaScript, HTML & CSS', level: 'Frontend Core' },
-        { name: 'Git & GitHub', level: 'Version Control' },
       ],
     },
     {
@@ -222,40 +233,18 @@ export const PORTFOLIO_DATA = {
       issuer: 'Rockschool London',
     },
   ] as CourseItem[],
-  activities: [
-    {
-      id: 'studlyf',
-      period: '2026',
-      org: 'Studlyf',
-      role: 'Organizing Team',
-    },
-    {
-      id: 'street-cause',
-      period: '2025',
-      org: 'Street Cause',
-      role: 'Coordinator',
-    },
-    {
-      id: 'spandana',
-      period: '2023 – 2025',
-      org: 'Spandana Society',
-      role: 'Volunteer',
-    },
-  ] as ActivityItem[],
   projects: [
     {
-      id: 'pitchsoup',
+      id: 'forivo',
       code: 'PROJECT // 01',
-      title: 'PitchSoup',
-      subtitle: 'End-to-End AI Startup Command Center',
-      category: 'AI & SaaS',
-      status: 'DEPLOYED',
-      summary:
-        'Architected and deployed an end-to-end AI startup command center generating structured 12-slide pitch decks, TAM/SAM/SOM market sizing, and speaker notes from raw founder prompts using Google Gemini 2.5 Flash.',
+      title: 'Forivo',
+      subtitle: 'Persona driven Performance Conditioning',
+      category: 'AI Career Tech',
+      status: 'CO-FOUNDER',
       highlights: [
-        'Interactive deck studio with client-side rendering, automated voiceovers, keyboard navigation & PDF export',
-        'Real-time VC stress-testing simulator identifying unit economic & structural flaws with dynamic AI follow-ups',
-        'Investor intelligence CRM matching startups with VCs, scraping partner theses & drafting cold outreach emails',
+        'Co-founded and served as Tech Lead for an AI-powered interview and performance conditioning platform featuring a 4-pillar scoring architecture.',
+        'Engineered real-time AI interviewer simulations that adapt to user backgrounds, generate dynamic crisis-management scenarios, and analyze voice pitch and facial cues.',
+        'Built and deployed full-stack authentication, session tracking, and low-latency feedback pipelines using Supabase and Vercel CLI.',
       ],
     },
     {
@@ -265,12 +254,10 @@ export const PORTFOLIO_DATA = {
       subtitle: 'Tactical Single-Pass 3D Reconnaissance Platform',
       category: '3D & Photogrammetry',
       status: '60 FPS WEBGL',
-      summary:
-        'Engineered a zero-exposure photogrammetry engine reconstructing metrically accurate 3D terrain from a single linear drone corridor pass in under 45 seconds, cutting UAV loiter exposure by 90%.',
       highlights: [
-        'Real-time DJI SRT telemetry ingestion & geodetic projection via pyproj (WGS84 to localized Cartesian metrics)',
-        '2D Laplacian variance blur detection + spatial baseline filtering (>1.5m), fusing SIFT/FLANN vectors with GPS & barometer telemetry for Screened Poisson meshes',
-        '60 FPS @react-three/fiber digital twin with FLIR/NVG/hypsometric shaders, A* ingress routing, Groq LPU SITREPs & GeoTIFF/GeoJSON/OBJ/PLY exports',
+        'Built a single-pass photogrammetry pipeline that reconstructs metric 3D terrain from linear drone corridor footage in under 45 seconds, reducing UAV loiter exposure by 90%.',
+        'Fused SIFT/FLANN visual translation vectors with DJI SRT GPS and barometer telemetry via pyproj, using Laplacian blur filtering and Screened Poisson reconstruction to generate watertight meshes.',
+        'Developed a 60 FPS WebGL digital twin canvas (@react-three/fiber) with FLIR/NVG shaders, A* stealth route planning, elevation profiling, and GeoTIFF/OBJ/PLY exports.',
       ],
     },
     {
@@ -280,42 +267,36 @@ export const PORTFOLIO_DATA = {
       subtitle: 'Autonomous Multimodal OPD Intake for Indian Healthcare',
       category: 'Healthcare AI',
       status: 'FHIR R4 + ABDM',
-      summary:
-        'Built an autonomous clinical intake and triage platform streamlining outpatient department (OPD) workflows and cutting consultation history-taking time by 70%.',
       highlights: [
-        'Multilingual voice intake across 10+ Indian languages powered by Bhashini AI with dynamic SOCRATES reasoning trees',
-        'OCR pipeline extracting medications, dosages & abnormal lab biomarkers from handwritten prescriptions + sub-2s NLP acute red-flag triage sentinel',
-        'HL7 FHIR R4 bundles (SNOMED CT, LOINC, NAMASTE) with ABDM M1/M2/M3 interoperability, dual Allopathy/AYUSH modes & 1-click micro-editing desk',
-      ],
-    },
-    {
-      id: 'forivo',
-      code: 'PROJECT // 04',
-      title: 'Forivo',
-      subtitle: 'Persona-Driven Performance Conditioning',
-      category: 'AI Career Tech',
-      status: 'CO-FOUNDER',
-      date: '02/2026',
-      summary:
-        'Co-founded and led the technical development of an advanced AI-powered career accelerator helping job seekers and students master high-stakes interviews.',
-      highlights: [
-        'Specialized AI models simulating realistic interviewers that mimic human facial expressions',
-        'Real-time voice pitch & nervous tremor analysis paired with instant crisis-management scenarios tailored to each user',
+        'Built an autonomous clinical intake platform supporting voice triage across 10+ Indian languages via Bhashini AI and dynamic SOCRATES clinical reasoning trees.',
+        'Engineered an OCR extraction pipeline for handwritten prescriptions and lab reports alongside a sub-2-second NLP triage sentinel for acute red-flag detection.',
+        'Structured patient records into ABDM-interoperable HL7 FHIR R4 bundles (SNOMED CT, LOINC, NAMASTE) with a 1-click physician review desk that reduced history-taking time by 70%.',
       ],
     },
     {
       id: 'ayucare-ctms',
-      code: 'PROJECT // 05',
+      code: 'PROJECT // 04',
       title: 'AyuCare-CTMS',
-      subtitle: 'Clinical Trials for Ayurveda, Engineered with Precision',
+      subtitle: 'Clinical trials for Ayurveda, engineered with precision.',
       category: 'Clinical Systems',
       status: 'SHA-256 SEALED',
-      summary:
-        'Developed full-stack web architecture for a multi-centre clinical trial platform combining structured relational data modeling and cryptographic validation.',
       highlights: [
-        'Algorithmic scoring modules standardizing patient Prakriti phenotyping and clinical outcome reporting from digital questionnaires',
-        'Automated compliance & safety monitoring pipelines escalating adverse events to national pharmacovigilance gateways',
-        'Append-only immutable audit logs, cryptographically sealed trial phases (SHA-256 HMAC) & role-based access control',
+        'Engineered a full-stack clinical trial platform with structured relational modeling, role-based access control, and algorithmic Prakriti phenotyping modules.',
+        'Automated pharmacovigilance safety monitoring with background trigger pipelines for real-time adverse event capture and gateway escalation.',
+        'Secured clinical trial integrity using append-only immutable audit logs and cryptographically sealed trial phases (SHA-256 HMAC).',
+      ],
+    },
+    {
+      id: 'pitchsoup',
+      code: 'PROJECT // 05',
+      title: 'PitchSoup',
+      subtitle: 'AI Fundraising & Pitch Command Center',
+      category: 'AI & SaaS',
+      status: 'GEMINI 2.5 FLASH',
+      highlights: [
+        'Architected an AI fundraising platform using Gemini 2.5 Flash to generate 12-slide pitch decks, TAM/SAM/SOM market sizing, and speaker notes from founder prompts.',
+        'Built a client-side presentation studio featuring automated voiceovers, keyboard navigation, and clean PDF export.',
+        'Developed a real-time VC stress-testing simulator that audits pitch narratives for unit-economic and structural flaws, interrogating founders with dynamic AI follow-up questions.',
       ],
     },
   ] as ProjectItem[],
@@ -328,17 +309,17 @@ export const PORTFOLIO_DATA = {
       placement: '1ST PLACE',
       date: '04/2026',
       summary:
-        'Awarded Certificate of Merit for securing 1st place in the Aerothronix Hackathon event conducted as part of Samvarthan 2k26 (17–18 April 2026).',
+        'Certificate of Merit for securing 1st place in the Aerothronix Hackathon event conducted as a part of Samvarthan 2k26 held during 17–18 April 2026.',
     },
     {
       id: 'anthah-prerana',
       code: 'WIN // 02',
       title: 'Anthah Prerana 7.0 — International B-Plan Competition',
-      organizer: "Entrepreneur Development Cell, Bhavan's Vivekananda College",
+      organizer: "The Entrepreneur Development Cell, Bhavan's Vivekananda College",
       placement: '2ND PLACE',
       date: '03/2026',
       summary:
-        'Awarded Certificate of Appreciation for securing 2nd place in the International Business Plan Competition on 16 March 2026.',
+        'Certificate of Appreciation for securing 2nd place in Anthah Prerana 7.0, an International Business Plan Competition organized on March 16th, 2026.',
     },
     {
       id: 'ideasprint',
@@ -348,7 +329,7 @@ export const PORTFOLIO_DATA = {
       placement: '2ND PLACE',
       date: '04/2026',
       summary:
-        'Awarded Certificate of Merit for securing 2nd place in the Ideasprint event conducted as part of Samvarthan 2k26 (17–18 April 2026).',
+        'Certificate of Merit for securing 2nd place in the Ideasprint event conducted as a part of Samvarthan 2k26 held during 17–18 April 2026.',
     },
     {
       id: 'startupedia',
@@ -358,7 +339,7 @@ export const PORTFOLIO_DATA = {
       placement: '3RD PLACE',
       date: '02/2026',
       summary:
-        "Secured Third Prize at STARTUPEDIA'26 National Level Startup Summit in Hyderabad (26–27 February 2026).",
+        "Secured Third Prize at STARTUPEDIA'26 12th Edition National Level Startup Summit in Hyderabad on 26th & 27th February 2026.",
     },
     {
       id: 'poetry-2',
@@ -368,7 +349,7 @@ export const PORTFOLIO_DATA = {
       placement: 'PUBLISHED',
       date: '05/2026',
       summary:
-        'Contributed original poetry to the published anthology "All That Wasn\'t Said" by Bookaholics and Paper Towns.',
+        'Contributed original poetry to a collection published by Bookaholics and Paper Towns.',
     },
     {
       id: 'poetry-1',
@@ -378,7 +359,7 @@ export const PORTFOLIO_DATA = {
       placement: 'PUBLISHED',
       date: '08/2025',
       summary:
-        'Contributed original poetry to the published collection "Last Portrait V.2" by Bookaholics and Paper Towns.',
+        'Contributed original poetry to a collection published by Bookaholics and Paper Towns.',
     },
   ] as WinItem[],
 };
